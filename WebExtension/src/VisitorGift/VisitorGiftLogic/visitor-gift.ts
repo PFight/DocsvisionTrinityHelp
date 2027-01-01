@@ -1,7 +1,7 @@
 import { Layout } from "@docsvision/webclient/System/Layout";
 import { getGift, saveGift } from "./firebase";
 import { Gift, GiftItem } from "./interfaces";
-import { itemGenders, itemGenerations, itemNames, itemRestrictions } from "./items";
+import { itemCost, itemGenders, itemGenerations, itemNames, itemRestrictions } from "./items";
 import { addPerson, initPersonSelect } from "./person-select";
 import Toastify from "toastify-js";
 import { TextBox } from "@docsvision/webclient/Platform/TextBox";
@@ -106,8 +106,10 @@ export function onVisitorGiftOpen(layout: Layout) {
         for (let i = 0; i < count; i++) {
             if (code) {
                 let name = itemNames[code];
+                let cost = itemCost[code];
                 let itemElement = document.importNode(itemTemplate.content, true);
                 itemElement.querySelector(".gift-item__name")!.textContent = name;
+                itemElement.querySelector(".gift-item__cost")!.textContent = cost;
                 itemElement.querySelector(".gift-item__person")!.textContent = person?.name ?? "";
                 itemElement.querySelector<HTMLElement>(".gift-item__person")!.setAttribute("data-id", person?.id);
                 itemElement.querySelector(".gift-item__id")!.textContent = id;

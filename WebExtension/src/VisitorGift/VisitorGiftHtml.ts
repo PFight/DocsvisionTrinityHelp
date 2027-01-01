@@ -374,7 +374,7 @@ export const VisitorGiftHtml = `
                 <tr class="gift-field">
                     <td class="gift-field-label"></td>
                     <td class="gift-field__input-container">
-                        <button id="save" class="gift-save">Сохранить</button>
+                        <button id="save" class="gift-save">Сохранить и распечатать</button>
                     </td>
                 </tr>
                 <tr class="gift-field gift-number">
@@ -393,7 +393,8 @@ export const VisitorGiftHtml = `
                                 <li class="gift-item" >
                                     <span class="gift-item__id"></span>
                                     <span class="gift-item__person"></span>
-                                    <span class="gift-item__name"></span>                
+                                    <span class="gift-item__name"></span>
+                                    <span class="gift-item__cost"></span>
                                     <button class="gift-item__delete">x</button>
                                 </li>
                             </template>
